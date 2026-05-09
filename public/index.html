@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语音日记</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎙️ 语音日记</h1>
+            <p id="current-date"></p>
+        </header>
+
+        <main>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="record">
+                    📝 记录
+                </button>
+                <button class="tab-btn" data-tab="calendar">
+                    📅 日历
+                </button>
+                <button class="tab-btn" data-tab="history">
+                    📚 历史
+                </button>
+            </div>
+
+            <div class="tab-content active" id="tab-record">
+                <div class="settings-section">
+                    <div class="setting-group">
+                        <label for="language-select">语音语言：</label>
+                        <select id="language-select">
+                            <option value="zh-CN">普通话 (简体中文)</option>
+                            <option value="zh-HK">粤语 (香港)</option>
+                            <option value="zh-TW">国语 (台湾)</option>
+                            <option value="cmn-Hans-CN">普通话 (更精确)</option>
+                            <option value="yue-Hant-HK">粤语 (更精确)</option>
+                            <option value="en-US">English (US)</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label for="max-duration">最大时长：</label>
+                        <select id="max-duration">
+                            <option value="300">5 分钟</option>
+                            <option value="600" selected>10 分钟</option>
+                            <option value="1800">30 分钟</option>
+                            <option value="3600">1 小时</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="recorder-section">
+                    <div class="recording-status" id="status">
+                        <span class="status-indicator" id="indicator"></span>
+                        <span id="status-text">准备就绪</span>
+                    </div>
+
+                    <div class="controls">
+                        <button id="record-btn" class="btn btn-primary">
+                            <span id="record-icon">🎤</span>
+                            <span id="record-text">开始录音</span>
+                        </button>
+                        <button id="save-btn" class="btn btn-success" disabled>
+                            💾 保存日记
+                        </button>
+                        <button id="clear-btn" class="btn btn-danger">
+                            🗑️ 清空
+                        </button>
+                    </div>
+
+                    <div class="timer" id="timer">00:00</div>
+                    <div class="progress-bar" id="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="transcript-section">
+                    <h3>实时转录</h3>
+                    <div class="transcript-container" id="transcript-container">
+                        <div class="transcript-placeholder" id="placeholder">
+                            点击「开始录音」按钮，开始记录你的想法...
+                        </div>
+                        <div class="transcript-content" id="transcript-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-calendar">
+                <div class="calendar-header">
+                    <button class="calendar-nav" id="prev-month">‹</button>
+                    <h3 id="calendar-title">2026年5月</h3>
+                    <button class="calendar-nav" id="next-month">›</button>
+                </div>
+                
+                <div class="calendar-weekdays">
+                    <div>日</div><div>一</div><div>二</div><div>三</div>
+                    <div>四</div><div>五</div><div>六</div>
+                </div>
+                
+                <div class="calendar-grid" id="calendar-grid"></div>
+
+                <div class="emotion-legend">
+                    <h4>情绪图例</h4>
+                    <div class="legend-items">
+                        <span class="legend-item"><span class="emotion-dot" style="background: #ffd700"></span> 开心</span>
+                        <span class="legend-item"><span class="emotion-dot" style="background: #6495ed"></span> 难过</span>
+                        <span class="legend-item"><span class="emotion-dot" style="background: #ff6347"></span> 生气</span>
+                        <span class="legend-item"><span class="emotion-dot" style="background: #ff8c00"></span> 焦虑</span>
+                        <span class="legend-item"><span class="emotion-dot" style="background: #90ee90"></span> 平静</span>
+                        <span class="legend-item"><span class="emotion-dot" style="background: #aaa"></span> 无标记</span>
+                    </div>
+                </div>
+
+                <div class="calendar-entries" id="calendar-entries">
+                    <div class="entries-empty">选择一个日期查看日记</div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-history">
+                <div class="history-stats" id="history-stats"></div>
+                <div class="entries-list" id="entries-list">
+                    <div class="entries-empty">暂无历史记录</div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>使用 Web Speech API 进行实时语音识别</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
